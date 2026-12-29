@@ -1,0 +1,143 @@
+Q2. How do you check whether the Laravel installer is installed?
+
+laravel --version
+
+Q3. How do you create a new Laravel project?
+
+composer create-project laravel/laravel first_lab
+
+Q4. How do you start the Laravel development server?
+
+php artisan serve
+
+php artisan serve --port=8080
+
+Q5. How do you create a route that displays a simple text message?
+
+Add this inside routes/web.php:
+
+Route::get('/status', function () {
+    return 'Laravel Lab 2 Started';
+});
+
+Q6. How do you create a route that displays an HTML heading?
+
+Route::get('/hello', function () {
+    return '<h1>Welcome to Laravel</h1>';
+});
+
+Q7. How do you check the Laravel framework version?
+
+php artisan --version
+
+Q8. How do you create the .env file from .env.example?
+
+Linux:
+cp .env.example .env
+
+Windows CMD:
+copy .env.example .env
+
+Q9. How do you generate the Laravel application key?
+
+php artisan key:generate
+
+Lab 3 – Views, Routes, Assets and Responses
+
+Q1. How do you create a home page using a Blade view?
+
+Create resources/views/home.blade.php and add:
+
+<h1>Welcome to My Home Page</h1>
+
+In routes/web.php, add:
+
+Route::get('/', function () {
+    return view('home');
+});
+
+Q2. How do you create a route with a required dynamic parameter?
+
+Route::get('/post/{id}', function ($id) {
+    return 'Post ID is: ' . $id;
+});
+
+Example URL: /post/10
+
+Q3. How do you create a public assets folder and access its files?
+
+Create the folder:
+mkdir -p public/assets
+
+Example file: public/assets/style.css
+
+Open it using:
+http://127.0.0.1:8004/assets/style.css
+
+To link the CSS file in a Blade page:
+<link rel="stylesheet" href="{{ asset('assets/style.css') }}">
+
+Q4. How do you change the application name using the .env file and display it?
+
+In .env, set:
+APP_NAME="My_Laravel_App"
+
+Add this route:
+Route::get('/appname', function () {
+    return config('app.name');
+});
+
+Clear the configuration cache:
+php artisan config:clear
+
+Visit /appname.
+
+Q5. How do you create a route with an optional username parameter?
+
+Route::get('/profile/{username?}', function ($username = 'Guest') {
+    return 'Welcome ' . $username;
+});
+
+Examples: /profile/Atharva and /profile
+
+Important: Do not put a space between /profile/ and {username?}.
+
+Q6. Which Artisan command clears the configuration cache?
+
+php artisan config:clear
+
+Q7. How do you create and display a nested Blade view for an admin dashboard?
+
+Create the folder resources/views/admin/ and file resources/views/admin/dashboard.blade.php.
+
+Add to the Blade file:
+<h1>Welcome to Admin Dashboard</h1>
+
+Add this route:
+Route::get('/dashboard', function () {
+    return view('admin.dashboard');
+});
+
+Q8. How do you return a JSON response containing status and message data?
+
+Route::get('/json', function () {
+    return response()->json([
+        'status' => 'success',
+        'message' => [
+            'Laravel',
+            'PHP',
+            'Web Development'
+        ]
+    ]);
+});
+
+Q9. How do you restrict a route parameter to numeric values only?
+
+Route::get('/user/{id}', function ($id) {
+    return 'User ID: ' . $id;
+})->where('id', '[0-9]+');
+
+
+Q10. How do you display the welcome view using Route::view()?
+
+Route::view('/welcome', 'welcome');
